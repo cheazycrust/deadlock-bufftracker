@@ -1,0 +1,62 @@
+#BuffTracker
+{
+    horizontal-align: left;
+    vertical-align: bottom;
+    margin-left: 20px;
+    margin-bottom: 470px;
+    width: 300px;
+    flow-children: down;
+    visibility: collapse;
+}
+
+.gDetailView #BuffTracker
+{
+    visibility: visible;
+}
+
+#BuffTrackerTitle
+{
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #FFEFD7;
+    margin-bottom: 4px;
+}
+
+#BuffTrackerList
+{
+    flow-children: down;
+}
+
+.BuffGroupTitle
+{
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.BuffGroupTitle.Weapon
+{
+    color: #9D620B;
+}
+
+.BuffGroupTitle.Vitality
+{
+    color: #D3FC96;
+}
+
+.BuffGroupTitle.Spirit
+{
+    color: #8A55B3;
+}
+
+.BuffRow
+{
+    font-size: 16px;
+    color: #FFEFD7;
+}
+
+#BuffTracker Label
+{
+    text-shadow: 0px 0px 4px 2.0 #000000;
+}
