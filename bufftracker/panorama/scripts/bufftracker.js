@@ -3,6 +3,7 @@
 
 const DEBUG = false;
 const TAG = "[BuffTracker]";
+// Permanent buff types from statues, urn, mid-boss and Violet's sketches. Only these are counted.
 const GROUPS = [
     {
         title: "#CitadelCategoryWeapon",
@@ -20,7 +21,8 @@ const GROUPS = [
             "#MODIFIER_VALUE_HEALTH_MAX_label",
             "#MODIFIER_VALUE_BULLET_ARMOR_DAMAGE_RESIST_label",
             "#MODIFIER_VALUE_TECH_RESIST_label",
-            "#MODIFIER_VALUE_MOVEMENT_SPEED_MAX_label"
+            "#MODIFIER_VALUE_MOVEMENT_SPEED_MAX_label",
+            "#MODIFIER_VALUE_HEAL_AMP_CAST_PERCENT_label"
         ]
     },
     {
@@ -33,7 +35,6 @@ const GROUPS = [
         ]
     }
 ];
-const IGNORED = ["#MODIFIER_VALUE_TECH_RADIUS_PERCENT_label"];
 const lastSeen = new Map();
 const totals = new Map();
 const GAP = 8;
@@ -72,8 +73,8 @@ function parseBuff(text) {
     };
 }
 
-function isIgnored(name) {
-    return IGNORED.some(key => $.Localize(key) === name);
+function isTracked(name) {
+    return GROUPS.some(group => group.stats.some(key => $.Localize(key) === name));
 }
 
 function addBuff(buff) {
@@ -102,7 +103,6 @@ function render() {
         return;
     }
     list.RemoveAndDeleteChildren();
-    const shown = new Set();
     for (const group of GROUPS) {
         const names = group.stats.map(key => $.Localize(key)).filter(name => totals.has(name));
         if (names.length === 0) {
@@ -110,14 +110,6 @@ function render() {
         }
         addLabel(list, ["BuffGroupTitle", group.cssClass], $.Localize(group.title));
         for (const name of names) {
-            addLabel(list, ["BuffRow"], formatRow(name, totals.get(name)));
-            shown.add(name);
-        }
-    }
-    const others = Array.from(totals.keys()).filter(name => !shown.has(name));
-    if (others.length > 0) {
-        addLabel(list, ["BuffGroupTitle"], "Other");
-        for (const name of others) {
             addLabel(list, ["BuffRow"], formatRow(name, totals.get(name)));
         }
     }
@@ -195,7 +187,7 @@ function scan() {
             const isBuff = container.BHasClass("IsBuff");
             const noAbilityImage = container.BHasClass("NoAbilityImage");
             const buff = isBuff && noAbilityImage ? parseBuff(text) : null;
-            const counted = buff !== null && !isIgnored(buff.name);
+            const counted = buff !== null && isTracked(buff.name);
             if (counted) {
                 addBuff(buff);
                 render();
