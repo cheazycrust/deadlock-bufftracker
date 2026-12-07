@@ -6,7 +6,7 @@ The list sits above the stat rows in the bottom left, grouped like Valve's stat 
 
 ## Features
 
-- Counts every permanent buff the game announces, no matter where it came from
+- Counts permanent buffs from every source, including Violet's *Still Life* sketches
 - Only shows buff types you actually collected
 - Moves up automatically when the stat rows grow
 - Starts empty every match, buffs from the hideout don't carry over
@@ -15,7 +15,7 @@ The list sits above the stat rows in the bottom left, grouped like Valve's stat 
 
 ## Installation
 
-**Deadlock Mod Manager:** use *Add Local Mod* and select `hud_bufftracker.vpk`.
+**Deadlock Mod Manager:** install it from [GameBanana](https://gamebanana.com/mods/DEINE-ID) with one click.
 
 **Manual:**
 
@@ -44,6 +44,7 @@ To see what the mod counts, set `DEBUG` to `true` at the top of `bufftracker/pan
 
 - Only buffs collected while the HUD is running are counted. After a reconnect the list starts empty.
 - Totals are the plain sum of the messages. The game stacks cooldown reduction and resistances multiplicatively, so its own value can be slightly lower (e.g. 2.23% instead of 2.25%).
+- Only known permanent buff types are counted. If a Deadlock update adds a new one, it shows up after the next mod update.
 
 ## License
 
