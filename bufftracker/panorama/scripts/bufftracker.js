@@ -1,5 +1,7 @@
+// Buff Tracker: lists the permanent buffs collected this match while Extra Info (Alt) is held.
 "use strict";
 
+const DEBUG = false;
 const TAG = "[BuffTracker]";
 const GROUPS = [
     {
@@ -39,6 +41,12 @@ let lastMargin = "";
 let inHideout = null;
 
 $.Msg(TAG + " loaded");
+
+function debug(message) {
+    if (DEBUG) {
+        $.Msg(TAG + " " + message);
+    }
+}
 
 function findRoot() {
     let panel = $.GetContextPanel();
@@ -162,7 +170,7 @@ function checkMatchChange(root) {
     if (inHideout !== null && now !== inHideout) {
         totals.clear();
         render();
-        $.Msg(TAG + " reset: " + (now ? "entered hideout" : "left hideout"));
+        debug("reset: " + (now ? "entered hideout" : "left hideout"));
     }
     inHideout = now;
 }
@@ -186,16 +194,13 @@ function scan() {
             }
             const isBuff = container.BHasClass("IsBuff");
             const noAbilityImage = container.BHasClass("NoAbilityImage");
-            const noCaster = container.BHasClass("NoCaster");
-            const flags = " [buff: " + isBuff + ", noAbilityImage: " + noAbilityImage + ", noCaster: " + noCaster + "]";
             const buff = isBuff && noAbilityImage ? parseBuff(text) : null;
-            if (buff && !isIgnored(buff.name)) {
+            const counted = buff !== null && !isIgnored(buff.name);
+            if (counted) {
                 addBuff(buff);
-                $.Msg(TAG + " #" + i + " counted: " + text + flags);
                 render();
-            } else {
-                $.Msg(TAG + " #" + i + " ignored: " + text + flags);
             }
+            debug("#" + i + " " + (counted ? "counted" : "ignored") + ": " + text + " [buff: " + isBuff + ", noAbilityImage: " + noAbilityImage + "]");
         }
     }
     $.Schedule(0.1, scan);

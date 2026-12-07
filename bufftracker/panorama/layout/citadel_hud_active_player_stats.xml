@@ -9,7 +9,7 @@
 	</styles>
 	<!-- BUFFTRACKER -->
 	<scripts>
-		<include src="s2r://panorama/scripts/buff_probe.vjs_c" />
+		<include src="s2r://panorama/scripts/bufftracker.vjs_c" />
 	</scripts>
 	<!-- BUFFTRACKER END -->
 	<snippets>
