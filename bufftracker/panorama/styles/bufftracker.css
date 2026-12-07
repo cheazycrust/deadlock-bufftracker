@@ -9,7 +9,8 @@
     visibility: collapse;
 }
 
-.gDetailView #BuffTracker
+.gDetailView #BuffTracker,
+.gScoreboardOpen #BuffTracker
 {
     visibility: visible;
 }
