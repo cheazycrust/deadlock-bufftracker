@@ -1,6 +1,6 @@
 # Deadlock Buff Tracker
 
-A small HUD mod for [Deadlock](https://store.steampowered.com/app/1422450/Deadlock/) that lists the permanent buffs you collected this match while you hold the **Extra Info** key (Alt by default).
+A small HUD mod for [Deadlock](https://store.steampowered.com/app/1422450/Deadlock/) that lists the permanent buffs you collected this match while you hold **Extra Info** (Alt by default) or **HUD detail view** (Tab by default).
 
 The list sits above the stat rows in the bottom left, grouped like Valve's stat columns into *Weapon*, *Vitality* and *Spirit*. Each row shows how often you got a buff and the total, e.g. `Weapon Damage ×2 (+6%)`.
 
